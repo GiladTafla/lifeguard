@@ -1,0 +1,31 @@
+/* Code blocks always left to right, even with the vault in RTL mode.
+   The homework dashboard (cssclasses: hw-dashboard) is excluded and keeps its own layout. */
+.markdown-rendered:not(.hw-dashboard) pre,
+.markdown-rendered:not(.hw-dashboard) pre code,
+.markdown-rendered:not(.hw-dashboard) code,
+.markdown-source-view:not(.hw-dashboard) .HyperMD-codeblock,
+.markdown-source-view:not(.hw-dashboard) .cm-line.HyperMD-codeblock {
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: isolate;
+}
+.markdown-rendered:not(.hw-dashboard) .copy-code-button { left: auto; right: 8px; }
+/* Mermaid diagrams stay as drawn */
+.markdown-rendered:not(.hw-dashboard) .mermaid { direction: ltr; }
+@media print {
+  .markdown-rendered:not(.hw-dashboard) pre,
+  .markdown-rendered:not(.hw-dashboard) pre code { direction: ltr !important; text-align: left !important; }
+}
+
+/* Live preview: blocks rendered inside the dashboard keep the vault's original direction */
+.hw-dashboard .markdown-rendered pre,
+.hw-dashboard .markdown-rendered pre code,
+.hw-dashboard .markdown-rendered code,
+.hw-dashboard .HyperMD-codeblock,
+.hw-dashboard .cm-line.HyperMD-codeblock {
+  direction: rtl !important;
+  text-align: start !important;
+  unicode-bidi: normal;
+}
+.hw-dashboard .markdown-rendered .copy-code-button { right: auto; }
+.hw-dashboard .markdown-rendered .mermaid { direction: inherit; }

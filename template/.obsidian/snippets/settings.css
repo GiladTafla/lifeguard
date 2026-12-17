@@ -1,0 +1,75 @@
+/* LifeGuard settings page (notes with cssclasses: lg-settings). Uses the colors of dashboard.css. */
+.lg-settings .lg-card {
+  background: var(--background-secondary); border: 1px solid var(--background-modifier-border);
+  border-radius: var(--hw-radius, 14px); padding: 6px 20px 16px; margin: 0 0 16px;
+}
+.lg-settings .lg-card h2 { margin-top: 1em; }
+.lg-settings .lg-welcome {
+  border: 1px solid var(--hw-accent); background: var(--hw-accent-bg);
+  border-radius: var(--hw-radius, 14px); padding: 4px 20px 12px; margin: 0 0 18px;
+}
+.lg-settings .lg-welcome ol { margin: 0.4em 0 0; padding-inline-start: 1.4em; }
+.lg-settings .lg-welcome li { margin: 0.3em 0; }
+.lg-settings .lg-alert { border: 1px solid var(--hw-urgent); background: var(--hw-urgent-bg); border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; }
+
+.lg-settings .lg-row { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: flex-start; padding: 9px 0; border-top: 1px solid var(--background-modifier-border); }
+.lg-settings .lg-row:first-of-type { border-top: none; }
+.lg-settings .lg-label { flex: 0 0 190px; font-weight: 600; font-size: 0.92em; padding-top: 4px; }
+.lg-settings .lg-field { flex: 1 1 260px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-width: 0; }
+.lg-settings .lg-hint { color: var(--text-muted); font-size: 0.8em; font-weight: 400; margin-top: 2px; }
+.lg-settings .lg-line { padding: 6px 0; }
+
+.lg-settings .lg-input, .lg-settings .lg-select {
+  font-size: 0.92em; padding: 4px 8px; border-radius: 8px; min-width: 0;
+  border: 1px solid var(--background-modifier-border); background: var(--background-primary);
+}
+.lg-settings .lg-input { width: 260px; max-width: 100%; }
+.lg-settings .lg-input.wide { width: 100%; }
+.lg-settings .lg-input.short { width: 80px; }
+.lg-settings textarea.lg-input { resize: vertical; font-family: inherit; }
+.lg-settings .lg-check { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
+
+.lg-settings .lg-table { width: 100%; border-collapse: collapse; font-size: 0.86em; margin: 6px 0; }
+.lg-settings .lg-table th { text-align: start; color: var(--text-muted); font-weight: 600; padding: 4px 6px; }
+.lg-settings .lg-table td { padding: 4px 6px; border-top: 1px solid var(--background-modifier-border); vertical-align: middle; }
+.lg-settings .lg-table .lg-input, .lg-settings .lg-table .lg-select { width: 100%; }
+.lg-settings .lg-table td.lg-fixed { font-weight: 600; white-space: nowrap; }
+.lg-settings .lg-table tr.lg-new td { background: var(--hw-accent-bg); }
+
+.lg-settings .lg-tones { display: flex; flex-wrap: wrap; gap: 10px; }
+.lg-settings button.lg-tone, .lg-settings button.lg-tone:hover {
+  flex: 1 1 180px; height: auto; display: block; text-align: start; white-space: normal; cursor: pointer;
+  padding: 10px 12px; border-radius: 10px; box-shadow: none; font-family: inherit;
+  border: 1px solid var(--background-modifier-border); background: var(--background-primary);
+}
+.lg-settings button.lg-tone.active { border-color: var(--hw-accent); background: var(--hw-accent-bg); }
+.lg-settings .lg-tone-name { font-weight: 600; }
+.lg-settings .lg-tone-ex { color: var(--text-muted); font-size: 0.82em; margin-top: 3px; }
+
+.lg-settings .lg-radios { display: flex; flex-direction: column; gap: 8px; }
+.lg-settings .lg-radio { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.lg-settings .lg-radio input { margin-top: 4px; }
+.lg-settings .lg-radio-name { font-weight: 600; font-size: 0.92em; }
+
+.lg-settings .lg-savebar {
+  position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+  padding: 12px 0; margin: 4px 0 20px; background: var(--background-primary);
+  border-top: 1px solid var(--background-modifier-border);
+}
+.lg-settings button.lg-save { font-size: 1em; padding: 6px 18px; }
+.lg-settings .lg-msg { font-size: 0.9em; color: var(--hw-ok-fg); }
+.lg-settings .lg-msg.err { color: var(--hw-urgent-fg); }
+
+/* the link to the settings page and the onboarding banner at the top of the dashboard */
+.hw-dashboard .lg-top { display: flex; justify-content: flex-end; margin: -0.6em 0 0.4em; font-size: 0.82em; }
+.hw-dashboard .lg-banner {
+  border: 1px solid var(--hw-accent); background: var(--hw-accent-bg);
+  border-radius: var(--hw-radius, 14px); padding: 12px 18px; margin: 0 0 14px;
+}
+.hw-dashboard .lg-banner strong { display: block; margin-bottom: 2px; }
+.lg-settings .lg-badge { display:inline-block; margin-inline-start:.6em; padding:.05em .55em; border-radius:999px; font-size:.62em; font-weight:600; vertical-align:middle; border:1px solid var(--background-modifier-border); color:var(--text-muted); }
+.lg-settings .lg-badge.strong { border-color:var(--interactive-accent); color:var(--interactive-accent); }
+.lg-settings .lg-how { margin:.3em 0 .6em; line-height:1.5; }
+.lg-settings .lg-how > div:first-child { color:var(--text-normal); }
+.lg-settings .lg-line .lg-row { margin-top:.2em; }
+.lg-settings input[type="time"].lg-input.short { width:7em; }

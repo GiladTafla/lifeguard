@@ -1,0 +1,13 @@
+{
+  "theme": "system",
+  "accentColor": "",
+  "interfaceFontFamily": "",
+  "enabledCssSnippets": [
+    "dashboard",
+    "print-homework",
+    "code-ltr",
+    "math-ltr",
+    "settings"
+  ],
+  "showRibbon": true
+}

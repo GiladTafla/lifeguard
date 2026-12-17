@@ -1,0 +1,284 @@
+/* Homework dashboard (notes with cssclasses: hw-dashboard)
+   One accent color, three urgency colors, soft cards. Solid colors only. */
+
+/* ---------- colors and sizes ---------- */
+/* Each color comes in up to four forms: the color itself (bars, fills, headings), "-fg" for small text,
+   "-bg" for the tinted background of a pill, and "-solid" for a filled pill with white text.
+   The text forms are chosen so that small text keeps a contrast of about 4.5 to 1 or more. */
+.hw-dashboard {
+  direction: rtl;
+  --hw-accent: #8b7cf6; --hw-accent-fg: #a99cfa; --hw-accent-bg: rgba(139, 124, 246, 0.16);
+  --hw-ok: #2ea043;     --hw-ok-fg: #3fb950;     --hw-ok-bg: rgba(46, 160, 67, 0.16);     --hw-ok-solid: #238636;
+  --hw-soon: #d29922;   --hw-soon-fg: #e3b341;   --hw-soon-bg: rgba(210, 153, 34, 0.18);
+  --hw-urgent: #e5534b; --hw-urgent-fg: #ff7b72; --hw-urgent-bg: rgba(229, 83, 75, 0.18); --hw-urgent-solid: #da3633;
+  --hw-radius: 14px;
+  --file-line-width: 1150px;
+}
+/* light mode: darker shades of the same colors */
+.theme-light .hw-dashboard {
+  --hw-accent: #6a55d8; --hw-accent-fg: #5a45cc; --hw-accent-bg: rgba(106, 85, 216, 0.12);
+  --hw-ok: #1f883d;     --hw-ok-fg: #176f2c;     --hw-ok-bg: rgba(31, 136, 61, 0.12);     --hw-ok-solid: #1a7f37;
+  --hw-soon: #bf8700;   --hw-soon-fg: #855600;   --hw-soon-bg: rgba(191, 135, 0, 0.14);
+  --hw-urgent: #cf222e; --hw-urgent-fg: #b91c28; --hw-urgent-bg: rgba(207, 34, 46, 0.10); --hw-urgent-solid: #cf222e;
+}
+
+.hw-dashboard .inline-title,
+.hw-dashboard .metadata-container,
+.hw-dashboard .dataview.small-text,
+.hw-dashboard .dataview-error-box { display: none !important; }
+
+/* ---------- headings and small text ---------- */
+.hw-dashboard h1 {
+  font-weight: 300; font-size: 2.2em; letter-spacing: 0.02em; border: none; margin-bottom: 0.45em;
+  color: var(--hw-accent);
+}
+.hw-dashboard h2 {
+  font-size: 0.8em; font-weight: 600; letter-spacing: 0.12em; color: var(--hw-accent);
+  border: none; margin: 2.4em 0 0.7em; display: flex; align-items: center; gap: 8px;
+}
+.hw-dashboard h2::before {
+  content: ""; width: 4px; height: 1.1em; border-radius: 2px;
+  background: var(--hw-accent);
+}
+.hw-dashboard .hw-sub { color: var(--text-muted); font-size: 0.85em; margin-top: 0; }
+/* explanation line under a table */
+.hw-dashboard .hw-note { color: var(--text-muted); font-size: 0.8em; margin: 0.7em 2px 0; }
+.hw-dashboard .hw-note a { color: var(--hw-accent-fg); text-decoration: none; }
+.hw-dashboard .hw-note a:hover { text-decoration: underline; }
+.hw-dashboard .hw-sync { color: var(--text-muted); font-size: 0.75em; margin-top: 2.5em; }
+
+/* ---------- summary tiles (top of the page, grade averages) ---------- */
+.hw-dashboard .hw-strip { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 4px; }
+.hw-dashboard .hw-tile {
+  flex: 1 1 150px; min-width: 0; box-sizing: border-box; padding: 12px 16px 13px;
+  background: var(--background-secondary); border: 1px solid var(--background-modifier-border);
+  border-radius: var(--hw-radius);
+}
+.hw-dashboard .hw-tile.wide { flex: 2.4 1 300px; }
+/* compact tiles that keep their size instead of filling the row (grade averages) */
+.hw-dashboard .hw-strip.compact .hw-tile { flex: 0 1 178px; }
+.hw-dashboard .hw-tile-label { font-size: 0.75em; font-weight: 600; color: var(--text-muted); }
+.hw-dashboard .hw-tile-num {
+  font-size: 1.9em; font-weight: 300; line-height: 1.25; color: var(--text-normal);
+  font-variant-numeric: tabular-nums;
+}
+/* the line height makes this line as tall as a tile number, so labels and bottom lines sit level across the tiles */
+.hw-dashboard .hw-tile-main {
+  font-size: 1.1em; font-weight: 500; line-height: 2.16; color: var(--text-normal);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.hw-dashboard .hw-tile-sub {
+  font-size: 0.8em; color: var(--text-muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.hw-dashboard .hw-tile.ok .hw-tile-num { color: var(--hw-ok-fg); }
+.hw-dashboard .hw-tile.soon .hw-tile-num { color: var(--hw-soon-fg); }
+.hw-dashboard .hw-tile.urgent .hw-tile-num, .hw-dashboard .hw-tile.late .hw-tile-num { color: var(--hw-urgent-fg); }
+.hw-dashboard .hw-tile.quiet .hw-tile-num { color: var(--text-faint); }
+
+/* ---------- tables as soft cards ---------- */
+.hw-dashboard table {
+  width: 100%; border-collapse: separate !important; border-spacing: 0;
+  border: 1px solid var(--background-modifier-border) !important; border-radius: var(--hw-radius); overflow: hidden;
+  background: var(--background-secondary);
+}
+/* the selectors are this long so that they win over Dataview's own header and cell rules */
+.hw-dashboard table > thead > tr > th {
+  background: var(--hw-accent-bg) !important;
+  color: var(--text-normal) !important; font-size: 0.75em; font-weight: 600; letter-spacing: 0.02em;
+  text-align: right !important; padding: 9px 12px !important; border: none !important;
+}
+.hw-dashboard table > tbody > tr > td {
+  text-align: right !important; padding: 10px 12px !important; border: none !important;
+  border-top: 1px solid var(--background-modifier-border) !important; vertical-align: middle;
+  font-variant-numeric: tabular-nums;
+}
+.hw-dashboard tbody tr:hover td { background: var(--background-modifier-hover); }
+.hw-dashboard td:first-child, .hw-dashboard td:nth-child(2), .hw-dashboard td:nth-child(3) { white-space: nowrap; }
+.hw-dashboard .table-view-table, .hw-dashboard .block-language-dataview { overflow-x: visible !important; }
+
+/* assignment names: plain text that turns into the accent color on hover */
+.hw-dashboard td a.internal-link, .hw-dashboard td a.hw-open {
+  font-weight: 500; color: var(--text-normal); text-decoration: none;
+}
+.hw-dashboard td a.internal-link:hover, .hw-dashboard td a.hw-open:hover { color: var(--hw-accent); }
+
+/* weekday before a date, and the second line of a cell */
+.hw-dashboard .hw-day { color: var(--text-muted); font-size: 0.85em; margin-left: 5px; }
+.hw-dashboard .hw-cell-note {
+  display: block; margin: 2px 14px 0 0; max-width: 46ch; white-space: normal;
+  color: var(--text-muted); font-size: 0.8em; line-height: 1.4;
+}
+
+/* urgency bar before the name */
+.hw-dashboard .bar {
+  display: inline-block; width: 4px; height: 1.2em; border-radius: 2px;
+  vertical-align: middle; margin-left: 10px;
+}
+.hw-dashboard .bar.ok { background: var(--hw-ok); }
+.hw-dashboard .bar.soon { background: var(--hw-soon); }
+.hw-dashboard .bar.urgent, .hw-dashboard .bar.late { background: var(--hw-urgent); }
+
+/* ---------- pills ---------- */
+.hw-dashboard .pill {
+  display: inline-block; padding: 3px 12px; border-radius: 999px;
+  font-size: 0.8em; font-weight: 600; white-space: nowrap;
+}
+.hw-dashboard .pill.ok     { background: var(--hw-ok-bg);     color: var(--hw-ok-fg); }
+.hw-dashboard .pill.soon   { background: var(--hw-soon-bg);   color: var(--hw-soon-fg); }
+.hw-dashboard .pill.urgent { background: var(--hw-urgent-bg); color: var(--hw-urgent-fg); }
+.hw-dashboard .pill.late   { background: var(--hw-urgent-solid); color: #fff; }
+.hw-dashboard .pill.status.active { background: var(--hw-accent-bg); color: var(--hw-accent-fg); }
+.hw-dashboard .pill.status.ready  { background: var(--hw-ok-solid); color: #fff; }
+.hw-dashboard .pill.status.idle   { background: var(--background-modifier-border); color: var(--text-muted); }
+
+/* ---------- effort: three bars, colored by level ---------- */
+.hw-dashboard .effort { display: inline-flex; gap: 3px; align-items: flex-end; height: 16px; }
+.hw-dashboard .effort i { display: block; width: 6px; border-radius: 2px; background: var(--background-modifier-border); }
+.hw-dashboard .effort i:nth-child(1) { height: 7px; }
+.hw-dashboard .effort i:nth-child(2) { height: 11px; }
+.hw-dashboard .effort i:nth-child(3) { height: 16px; }
+.hw-dashboard .effort.e-1 i:nth-child(-n+1) { background: var(--hw-ok); }
+.hw-dashboard .effort.e-2 i:nth-child(-n+2) { background: var(--hw-soon); }
+.hw-dashboard .effort.e-3 i:nth-child(-n+3) { background: var(--hw-urgent); }
+
+/* ---------- progress bar ---------- */
+.hw-dashboard .prog {
+  display: inline-block; width: 64px; height: 6px; border-radius: 999px;
+  background: var(--background-modifier-border); vertical-align: middle; overflow: hidden;
+}
+.hw-dashboard .prog-fill { display: block; height: 100%; border-radius: 999px; background: var(--hw-accent); }
+.hw-dashboard .prog-fill.soon { background: var(--hw-soon); }
+.hw-dashboard .prog-fill.urgent, .hw-dashboard .prog-fill.late { background: var(--hw-urgent); }
+.hw-dashboard .prog-fill.full { background: var(--hw-ok); }
+.hw-dashboard .prog-num {
+  display: inline-block; min-width: 2.6em; margin-right: 8px;
+  font-size: 0.8em; font-weight: 600; color: var(--text-muted); vertical-align: middle;
+}
+
+/* ---------- sort buttons above the open assignments table ---------- */
+.hw-dashboard .hw-sort { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 10px; }
+.hw-dashboard .hw-sort > span:empty { display: none; }
+.hw-dashboard .hw-sort-label { color: var(--text-muted); font-size: 0.8em; margin-left: 4px; }
+.hw-dashboard .hw-sort button {
+  border-radius: 999px; padding: 3px 12px; height: auto; font-size: 0.8em; cursor: pointer;
+  box-shadow: none; border: none; background: var(--background-modifier-border); color: var(--text-muted);
+}
+.hw-dashboard .hw-sort button:hover { color: var(--text-normal); }
+.hw-dashboard .hw-sort button:focus-visible { outline: 2px solid var(--hw-accent); outline-offset: 2px; }
+.hw-dashboard .hw-sort button.active { background: var(--hw-accent-bg); color: var(--hw-accent-fg); font-weight: 600; }
+
+/* ---------- small buttons: "עשיתי" in a quiz row, and the line of quizzes already done with its undo ---------- */
+/* "button." and the hover forms are spelled out so that Obsidian's own button look (fill and shadow, also on hover) never shows */
+.hw-dashboard button.hw-btn, .hw-dashboard button.hw-btn:hover {
+  box-sizing: border-box; border-radius: 999px; padding: 3px 12px; height: auto; font-size: 0.8em; cursor: pointer; white-space: nowrap;
+  box-shadow: none; background: transparent; border: 1px solid var(--background-modifier-border); color: var(--text-muted);
+}
+.hw-dashboard button.hw-btn:hover { color: var(--text-normal); border-color: var(--text-muted); }
+.hw-dashboard button.hw-btn.confirm, .hw-dashboard button.hw-btn.confirm:hover {
+  background: var(--hw-accent-bg); border-color: transparent; color: var(--hw-accent-fg); font-weight: 600;
+}
+.hw-dashboard button.hw-btn:disabled { opacity: 0.6; cursor: default; }
+.hw-dashboard .hw-done-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.hw-dashboard .hw-chip {
+  display: inline-flex; align-items: center; gap: 8px; padding: 2px 10px; border-radius: 999px;
+  border: 1px solid var(--background-modifier-border);
+}
+.hw-dashboard button.hw-link, .hw-dashboard button.hw-link:hover {
+  background: none; border: none; box-shadow: none; padding: 0; height: auto; font-size: inherit; cursor: pointer;
+  color: var(--hw-accent-fg);
+}
+.hw-dashboard button.hw-link:hover { text-decoration: underline; }
+.hw-dashboard button.hw-btn:focus-visible, .hw-dashboard button.hw-link:focus-visible { outline: 2px solid var(--hw-accent); outline-offset: 2px; }
+
+/* ---------- the status pill of an open assignment is a menu ---------- */
+.hw-dashboard select.hw-status, .hw-dashboard select.hw-status:hover, .hw-dashboard select.hw-status:focus {
+  appearance: none; -webkit-appearance: none; box-sizing: border-box; width: auto; height: auto; max-width: none;
+  border: none; border-radius: 999px; padding: 3px 12px 3px 24px; box-shadow: none;
+  font-family: inherit; font-size: 0.8em; font-weight: 600; line-height: 1.5; cursor: pointer;
+  /* a small arrow at the left edge shows that the pill opens */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23909090' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: 9px 50%; background-size: 10px 6px;
+}
+.hw-dashboard select.hw-status.idle   { background-color: var(--background-modifier-border); color: var(--text-muted); }
+.hw-dashboard select.hw-status.active { background-color: var(--hw-accent-bg); color: var(--hw-accent-fg); }
+.hw-dashboard select.hw-status.done   { background-color: var(--hw-ok-bg); color: var(--hw-ok-fg); }
+.hw-dashboard select.hw-status.ready, .hw-dashboard select.hw-status.ready:hover, .hw-dashboard select.hw-status.ready:focus {
+  background-color: var(--hw-ok-solid); color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.hw-dashboard select.hw-status:hover, .hw-dashboard select.hw-status:focus-visible { box-shadow: 0 0 0 1px currentColor; outline: none; }
+.hw-dashboard select.hw-status:disabled { opacity: 0.6; cursor: default; }
+
+/* ---------- entering a grade: the cell in the submitted table, and the small form under it ---------- */
+/* the fixed width keeps the column from jumping when the field opens */
+.hw-dashboard .hw-grade { display: inline-flex; align-items: center; gap: 4px; min-width: 7.2em; }
+.hw-dashboard .hw-grade button.hw-btn { padding: 3px 10px; }
+.hw-dashboard button.pill, .hw-dashboard button.pill:hover { height: auto; border: none; box-shadow: none; cursor: pointer; font-family: inherit; }
+.hw-dashboard button.pill:hover, .hw-dashboard button.pill:focus-visible { box-shadow: 0 0 0 1px currentColor; outline: none; }
+.hw-dashboard button.hw-btn.danger, .hw-dashboard button.hw-btn.danger:hover {
+  background: var(--hw-urgent-bg); border-color: transparent; color: var(--hw-urgent-fg); font-weight: 600;
+}
+.hw-dashboard input.hw-input {
+  box-sizing: border-box; width: 4.6em; height: 26px; padding: 0 6px; border-radius: 999px; font-size: 0.8em; text-align: center;
+  background: var(--background-primary); border: 1px solid var(--background-modifier-border); color: var(--text-normal);
+  box-shadow: none; direction: ltr !important;
+}
+.hw-dashboard input.hw-input.wide { width: 12em; text-align: right !important; direction: rtl !important; }
+.hw-dashboard input.hw-input:focus { border-color: var(--hw-accent); box-shadow: 0 0 0 2px var(--hw-accent-bg); outline: none; }
+.hw-dashboard input.hw-input[aria-invalid="true"] { border-color: var(--hw-urgent); box-shadow: 0 0 0 2px var(--hw-urgent-bg); }
+.hw-dashboard .hw-add-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.hw-dashboard .hw-field { display: inline-flex; align-items: center; gap: 6px; }
+/* inside a small explanation line the controls keep the size of that line */
+.hw-dashboard .hw-note button.hw-btn, .hw-dashboard .hw-note input.hw-input, .hw-dashboard .hw-note select { font-size: 1em; }
+.hw-dashboard .hw-note select { height: 26px; }
+
+/* ---------- always right to left, in reading mode too (Obsidian's per-block dir="auto" flips blocks) ---------- */
+.markdown-reading-view:has(.hw-dashboard),
+.markdown-preview-view.hw-dashboard,
+.markdown-source-view.hw-dashboard,
+.hw-dashboard *,
+.hw-dashboard [dir] {
+  direction: rtl !important;
+}
+.hw-dashboard p, .hw-dashboard li, .hw-dashboard h1, .hw-dashboard h2,
+.hw-dashboard h3, .hw-dashboard div[dir="auto"], .hw-dashboard .hw-sub, .hw-dashboard .hw-sync {
+  text-align: right !important;
+}
+
+/* ---------- course filter and sort rows, quiz editor, edits inside the tables (07.12.2026) ---------- */
+.hw-dashboard .hw-sort > span.hw-sep { display: inline-block; width: 1px; height: 1.2em; background: var(--background-modifier-border); margin: 0 6px; }
+.hw-dashboard .hw-push { margin-inline-start: auto; }
+.hw-dashboard .bar.past { background: var(--background-modifier-border); }
+.hw-dashboard .pill.status.exam { background: var(--hw-urgent-bg); color: var(--hw-urgent-fg); }
+/* "פורסם ציון, לבדוק במודל" next to a name */
+.hw-dashboard a.hw-flag, .hw-dashboard a.hw-flag:hover { margin-right: 10px; padding: 2px 10px; font-size: 0.72em; text-decoration: none; vertical-align: middle; }
+.hw-dashboard a.hw-flag:hover { box-shadow: 0 0 0 1px currentColor; }
+.hw-dashboard td a.hw-qname { font-weight: 500; color: var(--text-normal); text-decoration: none; }
+.hw-dashboard td a.hw-qname:hover { color: var(--hw-accent); }
+/* a cell that opens an edit when clicked (due date, effort, quiz date) */
+.hw-dashboard button.hw-cellbtn, .hw-dashboard button.hw-cellbtn:hover {
+  background: none; border: none; box-shadow: none; padding: 2px 5px; margin: -2px -5px; height: auto; border-radius: 6px;
+  font: inherit; color: inherit; cursor: pointer; white-space: nowrap;
+}
+.hw-dashboard button.hw-cellbtn:hover { background: var(--background-modifier-hover); color: var(--hw-accent-fg); }
+.hw-dashboard button.hw-cellbtn:focus-visible { outline: 2px solid var(--hw-accent); outline-offset: 2px; }
+.hw-dashboard input.hw-input.date { width: 13.2em; }
+.hw-dashboard td.hw-actions { white-space: nowrap; }
+.hw-dashboard td.hw-actions button + button { margin-right: 12px; }
+/* the add and edit form of a quiz or exam */
+.hw-dashboard .hw-editor {
+  box-sizing: border-box; background: var(--background-primary); border: 1px solid var(--hw-accent);
+  border-radius: var(--hw-radius); padding: 12px 14px; margin: 2px 0 12px; white-space: normal;
+}
+.hw-dashboard .hw-editor-title { font-weight: 600; font-size: 0.9em; margin-bottom: 10px; }
+.hw-dashboard .hw-editor-grid { display: flex; flex-wrap: wrap; gap: 10px 18px; }
+.hw-dashboard .hw-editor .hw-field { font-size: 0.85em; color: var(--text-muted); }
+.hw-dashboard .hw-editor .hw-field.wide { flex: 1 1 100%; }
+.hw-dashboard .hw-editor .hw-field.wide input.hw-input { flex: 1 1 auto; width: auto; min-width: 0; }
+.hw-dashboard .hw-editor input.hw-input, .hw-dashboard .hw-editor select { font-size: 1em; height: 28px; }
+.hw-dashboard input.hw-input.url { direction: ltr !important; text-align: left !important; }
+.hw-dashboard .hw-editor-btns { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin-top: 12px; }
+.hw-dashboard tr.hw-edit-row > td { white-space: normal !important; padding-top: 0 !important; border-top: none !important; }
+.hw-dashboard tbody tr.hw-edit-row:hover td { background: none; }
+.hw-dashboard td.hw-nowrap { white-space: nowrap; }

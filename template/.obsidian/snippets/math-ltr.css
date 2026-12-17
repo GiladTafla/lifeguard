@@ -1,0 +1,12 @@
+/* Math always left to right, even with the vault in RTL mode.
+   Without this, inline MathJax inherits RTL and its glyphs come out in reverse order: ")x(f" instead of "f(x)". */
+mjx-container,
+.math,
+.math-inline,
+.math-block,
+.cm-math {
+  direction: ltr !important;
+  unicode-bidi: isolate;
+}
+mjx-container[display="true"],
+.math-block { text-align: center; }

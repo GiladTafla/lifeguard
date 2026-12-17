@@ -1,0 +1,30 @@
+{
+ "timezone": "",
+ "student": {
+  "name": ""
+ },
+ "week_starts": "sunday",
+ "semesters": {},
+ "courses": {},
+ "modules": {
+  "planning": false,
+  "timetable": false,
+  "calendar": false,
+  "lms_download": false,
+  "recordings": false,
+  "submission_pdf": false,
+  "mail": false,
+  "handwriting": false
+ },
+ "lms": {
+  "name": "",
+  "course_url": "",
+  "grades_url": "",
+  "grades_overview_url": ""
+ },
+ "timetable_calendar": "",
+ "no_summary": [],
+ "run_lock_minutes": 45,
+ "lecture_lock_minutes": 40,
+ "usage": "standard"
+}
