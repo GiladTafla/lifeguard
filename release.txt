@@ -1,4 +1,4 @@
 # LifeGuard release page. The installers and "lg.py update" read it and download GitHub's archive
 # of the commit below. Change it only when releasing (MAINTAINER.md, "Release").
-version: 0.2.1
-commit: 1e0fdb5000000000000000000000000000000000
+version: 0.2.2
+commit: e78ba6e8398b443b195b0d6274e70b707aa6b71c
