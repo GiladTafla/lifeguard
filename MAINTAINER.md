@@ -49,13 +49,13 @@ On by `lg.py setup module <name> on` or the settings page, all off by default: p
 
 ## Distribution
 * Source and releases: the public repo github.com/GiladTafla/lifeguard (one squashed commit before it went public, 17.12.2026).
-* `release.txt` on main names the current version. The installers (`install.sh`, `install.ps1`, run straight from raw.githubusercontent.com) and `lg.py update` read it and download the archive of the git tag `v<version>`. GitHub's archive honors `.gitattributes` export-ignore, so this file is not in it.
+* `release.txt` on main names the current version and the commit it was built from. The installers (`install.sh`, `install.ps1`, run straight from raw.githubusercontent.com) and `lg.py update` read it and download GitHub's archive of that commit (`/archive/<sha>.zip`). Commits, not tags: this session's git proxy refuses tag pushes. GitHub's archive honors `.gitattributes` export-ignore, so this file is not in it.
 * `lg.py update` tries Python's own HTTPS first and falls back to the system curl (python.org installs on macOS often lack certificates).
 * Until 0.2.1 the installers and the updater read a Google Doc manifest on Drive ("LifeGuard latest"). That page stays at 0.2.2, the first version that updates from GitHub, so old installs and old Drive install links still reach GitHub after one update. Do not change it again.
 
 ## Release
 1. Bump `engine/VERSION`, commit, push main.
 2. Scan for personal data and secrets: names, ID numbers, emails, university URLs, calendar ids, local paths, keys and tokens (`detect-secrets scan`).
-3. `git tag v<version>` and `git push origin v<version>`.
-4. Set `version:` in `release.txt` on main to the new version, commit and push. Students get it with `lg.py update`; new installs get it at once.
+3. Note the full sha of that commit (`git rev-parse HEAD`).
+4. In `release.txt` set `version:` to the new version and `commit:` to that sha, commit and push. Students get it with `lg.py update`; new installs get it at once.
 5. Check: `curl -fsSL https://raw.githubusercontent.com/GiladTafla/lifeguard/main/install.sh | LIFEGUARD_DIR=/tmp/lg-test LIFEGUARD_NO_OPEN=1 bash` ends with READY.

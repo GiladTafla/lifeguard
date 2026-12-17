@@ -2,7 +2,7 @@
 # Usage (PowerShell): the one line command from the install guide (it downloads this file and runs it).
 # Uses 'return' instead of 'exit' so a failure does not close the PowerShell window.
 $ErrorActionPreference = 'Stop'
-# The release page names the current version; its zip is the archive of the git tag v<version>.
+# The release page names the current version and its commit; the zip is GitHub's archive of that commit.
 $Repo = 'https://github.com/GiladTafla/lifeguard'
 $Release = 'https://raw.githubusercontent.com/GiladTafla/lifeguard/main/release.txt'
 $Dest = if ($env:LIFEGUARD_DIR) { $env:LIFEGUARD_DIR } else { Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'LifeGuard' }
@@ -41,9 +41,9 @@ try {
     [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
     $Text = (Invoke-WebRequest $Release -UseBasicParsing).Content
     if ($Text -is [byte[]]) { $Text = [Text.Encoding]::UTF8.GetString($Text) }
-    if ($Text -notmatch 'version:\s*([0-9][0-9.]*)') { Write-Host 'Could not read the release information. Check your internet connection and try again.'; return }
-    $Ver = $Matches[1]
-    Invoke-WebRequest "$Repo/archive/refs/tags/v$Ver.zip" -OutFile $Zip -UseBasicParsing
+    if ($Text -notmatch 'commit:\s*([0-9a-f]{40})') { Write-Host 'Could not read the release information. Check your internet connection and try again.'; return }
+    $Sha = $Matches[1]
+    Invoke-WebRequest "$Repo/archive/$Sha.zip" -OutFile $Zip -UseBasicParsing
   }
   Expand-Archive $Zip -DestinationPath $Tmp
   $Src = (Get-ChildItem $Tmp -Directory | Where-Object { Test-Path (Join-Path $_.FullName 'engine') } | Select-Object -First 1).FullName

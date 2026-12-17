@@ -6,7 +6,7 @@ set -euo pipefail
 # Everything runs inside main, so a half downloaded script never runs.
 main() {
 
-# The release page names the current version; its zip is the archive of the git tag v<version>.
+# The release page names the current version and its commit; the zip is GitHub's archive of that commit.
 REPO="https://github.com/GiladTafla/lifeguard"
 RELEASE="https://raw.githubusercontent.com/GiladTafla/lifeguard/main/release.txt"
 DEST="${LIFEGUARD_DIR:-$HOME/Documents/LifeGuard}"
@@ -32,12 +32,12 @@ if [ -n "${LIFEGUARD_ZIP:-}" ]; then
   cp "$LIFEGUARD_ZIP" "$TMP/sb.zip"
 else
   say "Downloading LifeGuard..."
-  VER="$(curl -fsSL "$RELEASE" | python3 -c 'import re, sys; m = re.search(r"version:\s*([0-9][0-9.]*)", sys.stdin.read()); print(m.group(1) if m else "")')" || VER=""
-  if [ -z "$VER" ]; then
+  SHA="$(curl -fsSL "$RELEASE" | python3 -c 'import re, sys; m = re.search(r"commit:\s*([0-9a-f]{40})", sys.stdin.read()); print(m.group(1) if m else "")')" || SHA=""
+  if [ -z "$SHA" ]; then
     say "Could not read the release information. Check your internet connection and try again."
     exit 1
   fi
-  curl -fsSL "$REPO/archive/refs/tags/v$VER.zip" -o "$TMP/sb.zip"
+  curl -fsSL "$REPO/archive/$SHA.zip" -o "$TMP/sb.zip"
 fi
 python3 -c 'import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])' "$TMP/sb.zip" "$TMP"
 SRC=""

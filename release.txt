@@ -1,3 +1,4 @@
-# LifeGuard release page. The installers and "lg.py update" read the version below and download
-# the archive of the git tag v<version>. Change it only when releasing (MAINTAINER.md, "Release").
-version: 0.2.2
+# LifeGuard release page. The installers and "lg.py update" read it and download GitHub's archive
+# of the commit below. Change it only when releasing (MAINTAINER.md, "Release").
+version: 0.2.1
+commit: 1e0fdb5000000000000000000000000000000000

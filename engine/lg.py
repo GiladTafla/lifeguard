@@ -2937,7 +2937,7 @@ def cmd_env(argv):
 
 
 RELEASE_URL = 'https://raw.githubusercontent.com/GiladTafla/lifeguard/main/release.txt'
-ZIP_URL = 'https://github.com/GiladTafla/lifeguard/archive/refs/tags/v%s.zip'
+ZIP_URL = 'https://github.com/GiladTafla/lifeguard/archive/%s.zip'
 
 
 def _fetch(url, dest=None, timeout=120):
@@ -2964,7 +2964,8 @@ def _manifest():
     """(version, zip url) of the newest release, from release.txt on GitHub."""
     txt = _fetch(RELEASE_URL, timeout=60).decode('utf-8', 'replace')
     v = re.search(r'version:\s*([0-9][0-9.]*)', txt)
-    return (v.group(1) if v else '?'), (ZIP_URL % v.group(1) if v else None)
+    c = re.search(r'commit:\s*([0-9a-f]{40})', txt)
+    return (v.group(1) if v else '?'), (ZIP_URL % c.group(1) if c else None)
 STUDENT_FILES = {'config.json', 'taxonomy.md', 'course_plan.json', 'ticks.json'}
 
 
