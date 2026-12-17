@@ -2936,18 +2936,35 @@ def cmd_env(argv):
     print('READY' if not any(r.startswith('FIX') for r in res) else 'NOT READY: fix the FIX lines first')
 
 
-MANIFEST_URL = 'https://docs.google.com/document/d/1jGcYL1U15lzB7lGnzX1LDvAculKpBcrfDZihvcSzXfA/export?format=txt'
-ZIP_URL = 'https://drive.usercontent.google.com/download?id=%s&export=download&confirm=t'
+RELEASE_URL = 'https://raw.githubusercontent.com/GiladTafla/lifeguard/main/release.txt'
+ZIP_URL = 'https://github.com/GiladTafla/lifeguard/archive/refs/tags/v%s.zip'
+
+
+def _fetch(url, dest=None, timeout=120):
+    """GET a URL into bytes (or a file). Python first; if its certificates fail (a common python.org install
+    on macOS without "Install Certificates"), the system curl."""
+    import urllib.request
+    try:
+        with urllib.request.urlopen(url, timeout=timeout) as r:
+            data = r.read()
+    except Exception:
+        if not shutil.which('curl'):
+            raise
+        r = subprocess.run(['curl', '-fsSL', url], capture_output=True, timeout=timeout)
+        if r.returncode != 0:
+            raise RuntimeError('curl exit %d' % r.returncode)
+        data = r.stdout
+    if dest:
+        with open(dest, 'wb') as fh:
+            fh.write(data)
+    return data
 
 
 def _manifest():
-    """(version, zip id) of the newest release, from the release manifest page."""
-    import urllib.request
-    with urllib.request.urlopen(MANIFEST_URL, timeout=60) as r:
-        txt = r.read().decode('utf-8', 'replace')
+    """(version, zip url) of the newest release, from release.txt on GitHub."""
+    txt = _fetch(RELEASE_URL, timeout=60).decode('utf-8', 'replace')
     v = re.search(r'version:\s*([0-9][0-9.]*)', txt)
-    z = re.search(r'zip:\s*([A-Za-z0-9_-]{20,})', txt)
-    return (v.group(1) if v else '?'), (z.group(1) if z else None)
+    return (v.group(1) if v else '?'), (ZIP_URL % v.group(1) if v else None)
 STUDENT_FILES = {'config.json', 'taxonomy.md', 'course_plan.json', 'ticks.json'}
 
 
@@ -2972,12 +2989,12 @@ def cmd_update(argv):
             if not zid:
                 print('update failed: could not read the release information')
                 sys.exit(1)
-            if newest == _version() and '--force' not in argv:
+            vt = lambda s: tuple(int(x) for x in re.findall(r'\d+', s or '0'))
+            if vt(newest) <= vt(_version()) and '--force' not in argv:
                 print('LifeGuard %s is the newest version' % newest)
                 return
             try:
-                with urllib.request.urlopen(ZIP_URL % zid, timeout=120) as r, open(zp, 'wb') as fh:
-                    fh.write(r.read())
+                _fetch(zid, zp)
             except Exception as e:
                 print('update failed: the download did not finish (%s). Try again.' % (getattr(e, 'reason', None) or e))
                 sys.exit(1)

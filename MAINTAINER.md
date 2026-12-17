@@ -43,19 +43,19 @@ On by `lg.py setup module <name> on` or the settings page, all off by default: p
 * Dashboard (all blocks) and the settings page in the stand-in: renders, refuses a duplicate course, the "full" usage button fills the fields, save keeps the timetable and the downloads folder, lg.py reads it with no setting problems. Python 3.9 compiles every script.
 
 ## Not tested yet
-* The live download from Drive (the container cannot reach Google's download servers): the first real install is the test.
 * Windows (install.ps1 and lg.py on Windows) and a real Obsidian window. The first pilot is the first real test.
 * The browser modules with a real course site, a real Panopto, and an AI app's browser tool; whether the app may read the downloads folder.
 * The sync driven by ChatGPT or Gemini scheduled tasks.
 
 ## Distribution
-* Source: the public repo github.com/GiladTafla/lifeguard (one squashed commit before it went public, 17.12.2026).
-* Students get LifeGuard by link only, from the Drive folder "LifeGuard": `install.sh` and `install.ps1` (shared as anyone with the link) download the zip named on the release manifest page "LifeGuard latest" (a Google Doc shared the same way, read as text). `lg.py update` reads the same page.
-* Anyone who has a link can download that file; nothing is listed or searchable. To cut off old links, unshare the files and publish new ones.
+* Source and releases: the public repo github.com/GiladTafla/lifeguard (one squashed commit before it went public, 17.12.2026).
+* `release.txt` on main names the current version. The installers (`install.sh`, `install.ps1`, run straight from raw.githubusercontent.com) and `lg.py update` read it and download the archive of the git tag `v<version>`. GitHub's archive honors `.gitattributes` export-ignore, so this file is not in it.
+* `lg.py update` tries Python's own HTTPS first and falls back to the system curl (python.org installs on macOS often lack certificates).
+* Until 0.2.1 the installers and the updater read a Google Doc manifest on Drive ("LifeGuard latest"). That page stays at 0.2.2, the first version that updates from GitHub, so old installs and old Drive install links still reach GitHub after one update. Do not change it again.
 
 ## Release
-1. Bump `engine/VERSION`, commit, push to the repo.
-2. Scan for personal data: names, ID numbers, emails, university URLs, calendar ids, local paths.
-3. `git archive --format=zip --prefix=lifeguard-main/ -o lifeguard-<version>.zip HEAD`, upload it to the Drive folder, share it as anyone with the link.
-4. On "LifeGuard latest" change `version:` and `zip:` (the new file's Drive id). Students get it with `lg.py update`.
-5. If install.sh or install.ps1 changed, upload them too and update the two commands in README.md and in the install guide.
+1. Bump `engine/VERSION`, commit, push main.
+2. Scan for personal data and secrets: names, ID numbers, emails, university URLs, calendar ids, local paths, keys and tokens (`detect-secrets scan`).
+3. `git tag v<version>` and `git push origin v<version>`.
+4. Set `version:` in `release.txt` on main to the new version, commit and push. Students get it with `lg.py update`; new installs get it at once.
+5. Check: `curl -fsSL https://raw.githubusercontent.com/GiladTafla/lifeguard/main/install.sh | LIFEGUARD_DIR=/tmp/lg-test LIFEGUARD_NO_OPEN=1 bash` ends with READY.

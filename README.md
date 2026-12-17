@@ -15,11 +15,11 @@ Status: pilot, version 0.2. Hebrew first.
 ## Install
 macOS, in Terminal:
 
-    curl -fsSL "https://drive.usercontent.google.com/download?id=1pBmVSCyNOJAJvyZv5hw-WxUeqhTJY7iW&export=download&confirm=t" | bash
+    curl -fsSL https://raw.githubusercontent.com/GiladTafla/lifeguard/main/install.sh | bash
 
 Windows, in PowerShell:
 
-    irm "https://drive.usercontent.google.com/download?id=1SnUASFZ02RTeCOmIiujxdkl27hOlRZk5&export=download&confirm=t" | iex
+    irm https://raw.githubusercontent.com/GiladTafla/lifeguard/main/install.ps1 | iex
 
 Then open the new `Documents/LifeGuard` folder in Obsidian (Open folder as vault, then Trust author and enable plugins). The dashboard links to the settings page: fill it in (about three minutes), then open the same folder in your AI app and type: בוא נתחיל
 

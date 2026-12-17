@@ -6,8 +6,9 @@ set -euo pipefail
 # Everything runs inside main, so a half downloaded script never runs.
 main() {
 
-# The release manifest: a page that names the current version and the Drive id of its zip.
-MANIFEST="https://docs.google.com/document/d/1jGcYL1U15lzB7lGnzX1LDvAculKpBcrfDZihvcSzXfA/export?format=txt"
+# The release page names the current version; its zip is the archive of the git tag v<version>.
+REPO="https://github.com/GiladTafla/lifeguard"
+RELEASE="https://raw.githubusercontent.com/GiladTafla/lifeguard/main/release.txt"
 DEST="${LIFEGUARD_DIR:-$HOME/Documents/LifeGuard}"
 
 say() { printf '\n%s\n' "$1"; }
@@ -31,12 +32,12 @@ if [ -n "${LIFEGUARD_ZIP:-}" ]; then
   cp "$LIFEGUARD_ZIP" "$TMP/sb.zip"
 else
   say "Downloading LifeGuard..."
-  ZIPID="$(curl -fsSL "$MANIFEST" | python3 -c 'import re, sys; m = re.search(r"zip:\s*([A-Za-z0-9_-]{20,})", sys.stdin.read()); print(m.group(1) if m else "")')" || ZIPID=""
-  if [ -z "$ZIPID" ]; then
+  VER="$(curl -fsSL "$RELEASE" | python3 -c 'import re, sys; m = re.search(r"version:\s*([0-9][0-9.]*)", sys.stdin.read()); print(m.group(1) if m else "")')" || VER=""
+  if [ -z "$VER" ]; then
     say "Could not read the release information. Check your internet connection and try again."
     exit 1
   fi
-  curl -fsSL "https://drive.usercontent.google.com/download?id=$ZIPID&export=download&confirm=t" -o "$TMP/sb.zip"
+  curl -fsSL "$REPO/archive/refs/tags/v$VER.zip" -o "$TMP/sb.zip"
 fi
 python3 -c 'import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])' "$TMP/sb.zip" "$TMP"
 SRC=""

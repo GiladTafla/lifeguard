@@ -2,8 +2,9 @@
 # Usage (PowerShell): the one line command from the install guide (it downloads this file and runs it).
 # Uses 'return' instead of 'exit' so a failure does not close the PowerShell window.
 $ErrorActionPreference = 'Stop'
-# The release manifest: a page that names the current version and the Drive id of its zip.
-$Manifest = 'https://docs.google.com/document/d/1jGcYL1U15lzB7lGnzX1LDvAculKpBcrfDZihvcSzXfA/export?format=txt'
+# The release page names the current version; its zip is the archive of the git tag v<version>.
+$Repo = 'https://github.com/GiladTafla/lifeguard'
+$Release = 'https://raw.githubusercontent.com/GiladTafla/lifeguard/main/release.txt'
 $Dest = if ($env:LIFEGUARD_DIR) { $env:LIFEGUARD_DIR } else { Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'LifeGuard' }
 
 # 1. Python 3.9 or newer (the py launcher first, then python)
@@ -38,11 +39,11 @@ try {
   } else {
     Write-Host 'Downloading LifeGuard...'
     [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-    $Text = (Invoke-WebRequest $Manifest -UseBasicParsing).Content
+    $Text = (Invoke-WebRequest $Release -UseBasicParsing).Content
     if ($Text -is [byte[]]) { $Text = [Text.Encoding]::UTF8.GetString($Text) }
-    if ($Text -notmatch 'zip:\s*([A-Za-z0-9_-]{20,})') { Write-Host 'Could not read the release information. Check your internet connection and try again.'; return }
-    $ZipId = $Matches[1]
-    Invoke-WebRequest "https://drive.usercontent.google.com/download?id=$ZipId&export=download&confirm=t" -OutFile $Zip -UseBasicParsing
+    if ($Text -notmatch 'version:\s*([0-9][0-9.]*)') { Write-Host 'Could not read the release information. Check your internet connection and try again.'; return }
+    $Ver = $Matches[1]
+    Invoke-WebRequest "$Repo/archive/refs/tags/v$Ver.zip" -OutFile $Zip -UseBasicParsing
   }
   Expand-Archive $Zip -DestinationPath $Tmp
   $Src = (Get-ChildItem $Tmp -Directory | Where-Object { Test-Path (Join-Path $_.FullName 'engine') } | Select-Object -First 1).FullName
