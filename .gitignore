@@ -1,0 +1,16 @@
+# This repository is the engine and an empty template. Never commit a real study folder or its state.
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.env
+.env.*
+*.pem
+*.key
+*.bundle
+config.json
+!engine/config.template.json
+.lifeguard/
+scratch.nosync/
+Semester */
+*.zip

@@ -3007,6 +3007,7 @@ def cmd_update(argv):
                 pairs.append((s, J(ROOT, os.path.relpath(s, new))))
         pairs.append((J(new, 'template', 'Homework Dashboard.md'), J(ROOT, 'Homework Dashboard.md')))
         pairs.append((J(new, 'template', 'הגדרות.md'), J(ROOT, 'הגדרות.md')))
+        pairs.append((J(new, 'template', 'פרטיות ותנאי שימוש.md'), J(ROOT, 'פרטיות ותנאי שימוש.md')))
         for base, _, files in os.walk(J(new, 'template', '.obsidian', 'snippets')):
             for f in files:
                 pairs.append((J(base, f), J(ROOT, '.obsidian', 'snippets', f)))

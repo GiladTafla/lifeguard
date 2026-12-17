@@ -13,6 +13,9 @@ Ask one short question at a time, in the settings language (Hebrew by default). 
 - Confirm you can read files, write files and run commands in this folder. If you can't, tell the student which permission to grant in their AI app (folder access, running commands), and stop.
 - Run `lg.py env`. Fix what it marks FIX (most often a missing Python package: run the pip command it prints). WARN lines can wait. If Python itself is missing, explain how to install it from python.org and stop.
 
+## 1b. Privacy, in two lines
+Tell the student, in the settings language: their files stay on their computer and LifeGuard sends nothing anywhere; the AI app they use reads the files under its own terms (worth checking its setting for training on chats). Point them to the note "פרטיות ותנאי שימוש" for the rest (no ID numbers or passwords in the folder, course material is for personal use, check due dates against the course site).
+
 ## 2. The basics
 Run `lg.py setup show`.
 - If it says the settings form is done: read back in two lines what is set (name, semester, courses, tone, homework help) and ask only whether anything is missing or wrong. Fix what they say with `lg.py setup`.

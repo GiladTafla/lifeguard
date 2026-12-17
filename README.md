@@ -41,7 +41,13 @@ Run it in the LifeGuard folder (Windows: `py .lifeguard/lg.py update`). An updat
 | install.sh, install.ps1 | | One-command installers |
 
 ## Privacy
-Your files stay on your computer. They are read by the AI app you choose, under that app's terms. LifeGuard never asks for passwords, ID numbers or card details.
+Your files stay on your computer. LifeGuard has no server, no account and no telemetry. The files are read by the AI app you choose, under that app's terms. LifeGuard never asks for passwords, ID numbers or card details, and needs no API keys. Details: [PRIVACY.md](PRIVACY.md) (in Hebrew inside the folder: "פרטיות ותנאי שימוש.md").
+
+## Disclaimer
+A pilot study tool, provided as is. AI makes mistakes: check due dates, grades and summaries against the official course sources. Academic integrity and the institution's AI policy remain the student's responsibility. Not affiliated with Anthropic, OpenAI, Google, Obsidian, Moodle, Panopto or any institution. Details: [DISCLAIMER.md](DISCLAIMER.md). Security reports: [SECURITY.md](SECURITY.md).
+
+## License
+All rights reserved; free to install and use for your own personal, non-commercial study. See [LICENSE](LICENSE).
 
 ## Third-party
-The template ships three Obsidian community plugins under their own MIT licenses: Dataview (Michael Brenan), Homepage (novov) and Latex Suite (artisticat).
+The template ships three Obsidian community plugins, unmodified, under their own MIT licenses: Dataview (Michael Brenan), Homepage (novov) and Latex Suite (artisticat1). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
